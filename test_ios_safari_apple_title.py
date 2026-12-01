@@ -8,14 +8,19 @@ APPIUM_SERVER_URL = "http://127.0.0.1:4723"
 options = XCUITestOptions()
 
 options.platform_name = "iOS"               # 作業系統平台
-options.device_name = "iPhone 16"           # 裝置名稱
 
-# UDID（Unique Device Identifier）
+# Device Settings & UDID（Unique Device Identifier）
+options.device_name = "iPhone 16"           # 裝置名稱
 options.udid = "00008140-00192DD91AEB001C"  # xcrun xctrace list devices
+
 options.automation_name = "XCUITest"        # 自動化引擎
 
 # 使用 iPhone Safari
 options.browser_name = "Safari"             # 設定要開啟的瀏覽器
+
+# 語系設定
+options.language = "en"                     # zh-Hant
+options.locale = "en_US"                    # zh_TW
 
 # 2. 連接 Appium Server，要求建立一個自動化測試 Session
 driver = webdriver.Remote(
