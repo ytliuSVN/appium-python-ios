@@ -31,8 +31,8 @@ try:
     def find_general_button(driver):
         for label in ["一般", "General"]:
             elements = driver.find_elements(
-                AppiumBy.ACCESSIBILITY_ID,
-                label
+                AppiumBy.XPATH,
+                f"//*[@label='{label}']"
             )
 
             if elements:
@@ -53,8 +53,8 @@ try:
     def find_about_button(driver):
         for label in ["關於本機", "About"]:
             elements = driver.find_elements(
-                AppiumBy.ACCESSIBILITY_ID,
-                label
+                AppiumBy.XPATH,
+                f"//*[@label='{label}']"
             )
 
             if elements:
@@ -73,14 +73,15 @@ try:
 
     # 7. 驗證是否成功進入關於本機頁面
     ios_version = WebDriverWait(driver, 10).until(
+        # 匿名函式 lambda
         lambda d: d.find_element(
             AppiumBy.XPATH,
             "//*[contains(@label, 'iOS 版本') or contains(@label, 'iOS Version')]"
         )
     )
 
-    assert ios_version.is_displayed(), \
-        "Failed to open About settings!"
+    # 斷言 ios_version 是否顯示，如果沒有顯示，則拋出異常
+    assert ios_version.is_displayed(), "Failed to open About settings!"
 
     print("Test Succeeded!")
 
