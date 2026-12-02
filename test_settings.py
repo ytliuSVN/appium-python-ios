@@ -1,4 +1,4 @@
-
+import base64
 from appium import webdriver
 from appium.options.ios import XCUITestOptions
 from appium.webdriver.common.appiumby import AppiumBy
@@ -26,6 +26,9 @@ driver = webdriver.Remote(
 
 try:
     print("Appium connected!")
+
+    # 開始錄製 iPhone 真機螢幕
+    driver.start_recording_screen()
 
     # 3. 等待並尋找「一般」按鈕
     def find_general_button(driver):
@@ -86,5 +89,12 @@ try:
     print("Test Succeeded!")
 
 finally:
+    # 停止錄影
+    video = driver.stop_recording_screen()
+
+    # 儲存 MP4, wb 覆蓋原有檔案
+    with open("test_settings.mp4", "wb") as f:
+        f.write(base64.b64decode(video))
+
     # 8. 結束 Session
     driver.quit()
